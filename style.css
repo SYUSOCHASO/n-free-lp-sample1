@@ -522,6 +522,7 @@ main { overflow-x: clip; }
 .plan-price strong { display: inline-block; font-family: var(--font-num); font-weight: 600; font-size: clamp(88px, 11vw, 152px); line-height: 1.05; letter-spacing: -0.01em; margin-right: 8px; font-variant-numeric: tabular-nums; }
 .plan-ast { font-size: 14px; vertical-align: super; }
 .plan-action { grid-column: 2; grid-row: 1; align-self: end; padding: 40px 48px 0; }
+.plan-badge { display: none; }   /* 料金表のボタンのバッジ。出すのは btn-a.css（案1・本番）だけ */
 .btn-plan { width: 100%; min-height: 76px; font-size: 20px; font-weight: 900; letter-spacing: 0.12em; }
 .plan-note { grid-column: 2; grid-row: 2; padding: 20px 48px 36px; font-size: 15px; font-weight: 700; color: var(--c-ink); line-height: 1.7; }
 .plan-note-small { font-size: 13px; font-weight: 500; color: var(--c-sub); }
@@ -715,4 +716,50 @@ main { overflow-x: clip; }
   .hero .btn-hero, .hero .btn-hero:hover { width: 100%; min-height: 80px; padding: 0 10px 0 28px; gap: 10px; font-size: 21px; justify-content: flex-start; }
   .hero .btn-tag, .hero .btn-hero:hover .btn-tag { left: 16px; top: -16px; padding: 5px 13px; font-size: 13px; }
   .hero .btn-arrow { width: 56px; height: 56px; padding: 17px; margin-left: auto; }
+}
+
+/* ---- お悩み以降の「申し込む」も、トップと同じ丸い立体ボタンにそろえる ----
+   「7日間無料トライアル付き！」はトップの「期間限定」と同じバッジにしてボタンの左上に乗せる。矢印の丸は ::after で描く（文言・マークアップは変えない）
+   オレンジの面の上（特徴・最後）= 白いボタン / 墨の面（リスク）と料金表 = オレンジのボタン */
+.cta, .sec-final .cta { position: relative; display: block; width: fit-content; margin-top: 96px; }
+.sec-final .cta { width: 100%; margin-top: 24px; }
+.sec-features .btn-cta, .sec-features .btn-cta:hover, .sec-final .btn-cta, .sec-final .btn-cta:hover, .sec-risk .btn-cta, .sec-risk .btn-cta:hover, .plan .btn-plan, .plan .btn-plan:hover {
+  --face: #fff; --edge: color-mix(in srgb, var(--c-green) 52%, #000); --glow: rgba(60, 28, 0, .3); --dz: 9px; --arrow: 64px;
+  --arrow-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10h12m-5-5l5 5-5 5' stroke='%23fff' stroke-width='1.8' fill='none' stroke-linecap='square'/%3E%3C/svg%3E"); --arrow-bg: var(--c-green);
+  position: relative; overflow: visible; display: flex; min-width: 420px; min-height: 92px; padding: 0 16px 0 calc(16px + var(--arrow)); gap: 0; font-size: 25px; letter-spacing: .12em; color: var(--c-ink); background: var(--face); border: 0; border-radius: 999px;
+  box-shadow: 0 var(--dz) 0 var(--edge), 0 calc(var(--dz) + 15px) 36px var(--glow);
+  animation: cta-press 1.5s cubic-bezier(.5, 0, .5, 1) infinite; }
+.sec-risk .btn-cta, .sec-risk .btn-cta:hover, .plan .btn-plan, .plan .btn-plan:hover {
+  --face: var(--c-green); --edge: color-mix(in srgb, var(--c-green) 70%, #000); --glow: color-mix(in srgb, var(--c-green) 42%, transparent); --arrow-bg: #fff; color: #fff;
+  --arrow-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10h12m-5-5l5 5-5 5' stroke='%23f08300' stroke-width='1.8' fill='none' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.btn-cta > span { flex: 1; text-align: center; }
+.btn-cta::after, .btn-plan::after { content: ""; position: static; flex: none; width: var(--arrow); height: var(--arrow); border-radius: 50%; background: var(--arrow-bg) var(--arrow-img) center / 26px no-repeat; transform: none; animation: btn-arrow 1.5s cubic-bezier(.5, 0, .5, 1) infinite; }
+.cta-note, .sec-risk .cta-note, .sec-final .cta-note { position: absolute; z-index: 1; left: 22px; top: -22px; order: 0; margin: 0; padding: 7px 16px; font-size: 14px; font-weight: 900; line-height: 1.5; letter-spacing: .08em; white-space: nowrap; color: #fff; background: #121212; border-radius: 999px; transform-origin: 30% 100%; rotate: -5deg; animation: cta-badge 1.5s cubic-bezier(.5, 0, .5, 1) infinite; }
+.sec-risk .cta-note { color: #121212; background: #fff; }
+.sec-final .btn-cta, .sec-final .btn-cta:hover { --dz: 11px; --arrow: 88px; min-height: 124px; font-size: clamp(26px, 3vw, 40px); letter-spacing: .3em; }
+.sec-final .btn-cta::after { background-size: 34px; }
+.sec-final .cta-note { left: 36px; top: -30px; padding: 10px 24px; font-size: 20px; }
+.plan .btn-plan, .plan .btn-plan:hover { --dz: 7px; --arrow: 50px; min-width: 0; width: 100%; min-height: 74px; padding: 0 12px 0 calc(12px + var(--arrow)); font-size: 21px; justify-content: space-between; }
+.plan .btn-plan::before { content: ""; }
+.plan .btn-plan::after { background-size: 22px; }
+.plan .btn-plan { text-align: center; }
+/* 料金表のボタンにも「7日間無料トライアル付き！」のバッジ（ボタンの子なので、押し込みの動きに一緒についていく） */
+.plan .plan-action { padding-top: 48px; }
+.plan .plan-badge { display: block; position: absolute; z-index: 1; left: 14px; top: -20px; padding: 6px 13px; font-size: 13px; font-weight: 900; line-height: 1.5; letter-spacing: .06em; white-space: nowrap; color: #fff; background: #121212; border-radius: 999px; transform-origin: 30% 100%; rotate: -5deg; animation: plan-badge 1.5s cubic-bezier(.5, 0, .5, 1) infinite; }
+@keyframes plan-badge { 0%, 100% { rotate: -5deg; scale: 1; } 50% { rotate: -10deg; scale: 1.12; } }
+/* スクロールで現れる動き：切り抜き（clip-path）だと厚みとバッジが欠けるので、最後のボタンとバッジは別の現れ方にする */
+.js .sec-final .btn-cta.rv-extend { clip-path: none; opacity: 0; scale: .7; transition: opacity .4s ease-out, scale .6s cubic-bezier(.34, 1.56, .64, 1); }
+.js .sec-final .btn-cta.rv-extend.is-in { clip-path: none; opacity: 1; scale: 1; }
+.js .sec-final .cta-note.rv-rise { clip-path: none; transform: none; opacity: 0; transition: opacity .4s ease-out .3s; }
+.js .sec-final .cta-note.rv-rise.is-in { clip-path: none; opacity: 1; }
+@keyframes cta-press { 0%, 100% { translate: 0 0; box-shadow: 0 var(--dz) 0 var(--edge), 0 calc(var(--dz) + 15px) 36px var(--glow); } 50% { translate: 0 calc(var(--dz) - 3px); box-shadow: 0 3px 0 var(--edge), 0 10px 18px var(--glow); } }
+@keyframes cta-badge { 0%, 100% { rotate: -5deg; scale: 1; translate: 0 0; } 50% { rotate: -10deg; scale: 1.14; translate: 0 6px; } }
+@media (max-width: 768px) {
+  .cta, .sec-final .cta { width: 100%; margin-top: 68px; }
+  .sec-final .cta { margin-top: 20px; }
+  .sec-features .btn-cta, .sec-features .btn-cta:hover, .sec-final .btn-cta, .sec-final .btn-cta:hover, .sec-risk .btn-cta, .sec-risk .btn-cta:hover { --arrow: 56px; --dz: 9px; min-width: 0; width: 100%; min-height: 80px; padding: 0 10px 0 calc(10px + var(--arrow)); font-size: 21px; }
+  .sec-final .btn-cta, .sec-final .btn-cta:hover { min-height: 88px; font-size: 23px; letter-spacing: .2em; }
+  .btn-cta::after, .sec-final .btn-cta::after { background-size: 22px; }
+  .cta-note, .sec-risk .cta-note, .sec-final .cta-note { left: 16px; top: -18px; padding: 5px 13px; font-size: 13px; }
+  .plan .btn-plan, .plan .btn-plan:hover { min-height: 68px; font-size: 20px; }
 }
